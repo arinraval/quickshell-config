@@ -2,6 +2,8 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 import QtQuick
+import qs.src
+import Quickshell.Io
 
 ListView {
     id: taskbar
@@ -17,12 +19,50 @@ ListView {
     property color runningColor: "#9399b2"
     property color highlightColor: "#26ffffff"
 
-    property var pinnedApps: [
-        "firefox",
-        "kitty",
-        "code-oss",
-        "org.kde.dolphin"
-    ]
+    // Persistent pinned applications
+    readonly property var pinnedApps: pinState.pinnedApps
+
+    FileView {
+        id: pinFile
+
+        path: Quickshell.statePath("pinned-apps.json")
+
+        onAdapterUpdated: writeAdapter()
+
+        JsonAdapter {
+            id: pinState
+
+            property var pinnedApps: [
+                "firefox",
+                "kitty",
+                "code-oss",
+                "org.kde.dolphin"
+            ]
+        }
+    }
+
+    // Application pinning
+    function isPinned(appId) {
+        return pinnedApps.some(id => resolveAppId(id) === appId)
+    }
+
+    function pin(appId) {
+        if (!isPinned(appId))
+            pinState.pinnedApps = [...pinnedApps, appId]
+    }
+
+    function unpin(appId) {
+        pinState.pinnedApps = pinnedApps.filter(
+            id => resolveAppId(id) !== appId
+        )
+    }
+
+    function togglePin(appId) {
+        if (isPinned(appId))
+            unpin(appId)
+        else
+            pin(appId)
+    }
 
     // Optional application ID overrides
     property var appAliases: ({
@@ -70,7 +110,98 @@ ListView {
     clip: true
 
     boundsBehavior: Flickable.StopAtBounds
+    
+    // Right-click context menu
+    PopupWindow {
+        id: contextMenu
 
+        property string appId: ""
+
+        anchor.edges: Edges.Right | Edges.Top
+        anchor.gravity: Edges.Right | Edges.Bottom
+        anchor.adjustment: PopupAdjustment.SlideY
+
+        implicitWidth: 200
+        implicitHeight: 76
+
+        visible: false
+        grabFocus: true
+        color: "transparent"
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.leftMargin: 8
+
+            color: "#1e1e2e"
+            radius: 10
+
+            border.color: "#26ffffff"
+            border.width: 1
+
+            Column {
+                anchors.fill: parent
+                anchors.margins: 6
+                spacing: 4
+
+                // Application name
+                Text {
+                    leftPadding: 8
+
+                    text: DesktopEntries.byId(
+                        contextMenu.appId
+                    )?.name || contextMenu.appId
+
+                    color: "#a6adc8"
+                    font.pixelSize: 12
+                }
+
+                // Pin/unpin button
+                Rectangle {
+                    width: parent.width
+                    height: 36
+                    radius: 6
+
+                    color: pinMouse.containsMouse
+                        ? taskbar.highlightColor
+                        : "transparent"
+
+                    Behavior on color {
+                        ColorAnimation {
+                            duration: 100
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.left: parent.left
+                        anchors.leftMargin: 8
+
+                        text: taskbar.isPinned(contextMenu.appId)
+                            ? "Unpin from taskbar"
+                            : "Pin to taskbar"
+
+                        color: "#cdd6f4"
+                        font.pixelSize: 14
+                    }
+
+                    MouseArea {
+                        id: pinMouse
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+
+                        onClicked: {
+                            let appId = contextMenu.appId
+                            contextMenu.visible = false
+                            taskbar.togglePin(appId)
+                        }
+                    }
+                }
+            }
+        }
+    }
     delegate: Item {
         id: task
 
@@ -202,19 +333,30 @@ ListView {
             id: mouse
 
             anchors.fill: parent
-
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
 
-            acceptedButtons:
-                Qt.LeftButton | Qt.MiddleButton
+            acceptedButtons: Qt.LeftButton
+                | Qt.MiddleButton
+                | Qt.RightButton
 
             onClicked: event => {
-                if (event.button === Qt.LeftButton)
+                if (event.button === Qt.LeftButton) {
                     task.activate()
+                }
 
-                else if (event.button === Qt.MiddleButton)
+                else if (event.button === Qt.MiddleButton) {
                     task.launch()
+                }
+
+                else if (event.button === Qt.RightButton) {
+                    console.log("Right-clicked:", task.modelData)
+
+                    contextMenu.visible = false
+                    contextMenu.appId = task.modelData
+                    contextMenu.anchor.item = task
+                    contextMenu.visible = true
+                }
             }
         }
     }
