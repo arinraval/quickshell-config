@@ -1,0 +1,110 @@
+//@ pragma IconTheme Papirus-Dark
+
+import Quickshell
+import QtQuick
+
+import Quickshell
+import QtQuick
+
+ShellRoot {
+    PanelWindow {
+        id: bar
+
+        anchors {
+            left: true
+            top: true
+            bottom: true
+        }
+
+        implicitWidth: 48
+        color: "transparent"
+
+        // Set distance from edge to bar
+        margins {
+            left: 6
+            top: 6
+            bottom: 6
+            right: 0
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#BF1E1E2E"
+            radius: width / 2   // Set radius to 0 for rectangle. Set to width / 2 for rounded corners
+            antialiasing: true
+        }
+
+        Rectangle {
+            id: archLogo
+
+            anchors {
+                top: parent.top
+                horizontalCenter: parent.horizontalCenter
+                topMargin: 6
+            }
+
+         width: parent.width - 8
+         height: width
+         radius: width / 2
+
+    color: mouse.containsMouse || spotlight.visible
+        ? "#33ffffff"
+        : "transparent"
+
+    Behavior on color {
+        ColorAnimation {
+            duration: 150
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    Image {
+        anchors.centerIn: parent
+        source: "icons/arch.svg"
+        width: parent.width * 0.65
+        height: width
+        fillMode: Image.PreserveAspectFit
+    }
+
+    MouseArea {
+        id: mouse
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+
+        onClicked: {
+            spotlight.visible = !spotlight.visible
+        }
+    }
+}
+
+        Spotlight {
+            id: spotlight
+            anchorItem: archLogo
+            barWindow: bar
+        }
+
+        /*
+        AppGrid {
+            id: appGrid
+            screen: bar.screen
+
+            originX: archLogo.x + archLogo.width / 2
+            originY: archLogo.y + archLogo.height / 2
+        }
+        */
+        Taskbar {
+        id: tasks
+
+        anchors {
+            top: archLogo.bottom
+            topMargin: 12
+            bottom: parent.bottom
+            bottomMargin: 12
+
+            left: parent.left
+            right: parent.right
+        }
+    }
+    }
+}
