@@ -2,9 +2,9 @@
 
 import Quickshell
 import QtQuick
-
 import Quickshell
 import QtQuick
+import "src"
 
 ShellRoot {
     PanelWindow {
