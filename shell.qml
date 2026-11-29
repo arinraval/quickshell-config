@@ -7,6 +7,7 @@ import QtQuick
 
 import qs.src
 import qs.src.applets
+import qs.src.components
 
 ShellRoot {
     PanelWindow {
@@ -41,6 +42,8 @@ ShellRoot {
             antialiasing: true
         }
 
+
+        // Arch Linux logo for spotlight search
         Rectangle {
             id: archLogo
 
@@ -84,43 +87,45 @@ ShellRoot {
                 }
             }
         }
-
-        Clock {
-            id: clockApplet
+        
+        //---------------------------------------------------
+        Separator {
+            id: separator1
 
             anchors {
-                bottom: parent.bottom
-                bottomMargin: 6
+                top: archLogo.bottom
+                topMargin: 12
                 horizontalCenter: parent.horizontalCenter
             }
         }
+        //---------------------------------------------------  
 
-        Battery {
-            id: batteryApplet
+        Spotlight {
+            id: spotlight
+            anchorItem: archLogo
+            barWindow: bar
+        }
+
+        Taskbar {
+            id: tasks
 
             anchors {
-                bottom: weatherApplet.top
-                bottomMargin: Theme.spacing
-                horizontalCenter: parent.horizontalCenter
+                top: archLogo.bottom
+                topMargin: 12
+                bottom: systemTrayApplet.top
+                bottomMargin: 12
+
+                left: parent.left
+                right: parent.right
             }
         }
 
-        Weather {
-            id: weatherApplet
+        Separator {
+            id: taskbarSeparator
 
             anchors {
-                bottom: clockApplet.top
-                bottomMargin: 4
-                horizontalCenter: parent.horizontalCenter
-            }
-        }
-
-        Audio {
-            id: audioApplet
-
-            anchors {
-                bottom: batteryApplet.top
-                bottomMargin: Theme.spacing
+                bottom: systemTrayApplet.top
+                bottomMargin: Theme.separatorSpacing
                 horizontalCenter: parent.horizontalCenter
             }
         }
@@ -137,33 +142,53 @@ ShellRoot {
             }
         }
 
-        Spotlight {
-            id: spotlight
-            anchorItem: archLogo
-            barWindow: bar
-        }
-
-        /*
-        AppGrid {
-        id: appGrid
-        screen: bar.screen
-
-        originX: archLogo.x + archLogo.width / 2
-        originY: archLogo.y + archLogo.height / 2
-        }
-        */
-
-        Taskbar {
-            id: tasks
+        Audio {
+            id: audioApplet
 
             anchors {
-                top: archLogo.bottom
-                topMargin: 12
-                bottom: systemTrayApplet.top
-                bottomMargin: 12
+                bottom: batteryApplet.top
+                bottomMargin: Theme.spacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
 
-                left: parent.left
-                right: parent.right
+        Battery {
+            id: batteryApplet
+
+            anchors {
+                bottom: informationSeparator.top
+                bottomMargin: Theme.separatorSpacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        Separator {
+            id: informationSeparator
+
+            anchors {
+                bottom: weatherApplet.top
+                bottomMargin: Theme.separatorSpacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        Weather {
+            id: weatherApplet
+
+            anchors {
+                bottom: clockApplet.top
+                bottomMargin: 4
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        Clock {
+            id: clockApplet
+
+            anchors {
+                bottom: parent.bottom
+                bottomMargin: 6
+                horizontalCenter: parent.horizontalCenter
             }
         }
     }

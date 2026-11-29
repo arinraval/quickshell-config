@@ -54,7 +54,7 @@ Singleton {
 
     // Colours
     property color running: "#9399b2"
-    property color highlight: "#33ffffff"
+    property color highlight: "#26ffffff"
 
     // System tray
     property int trayIconSize: 20
@@ -81,4 +81,10 @@ Singleton {
     property color batteryChargingColor: success
     property color batteryLowColor: warning
     property color batteryCriticalColor: error
+
+    // Separators
+    property int separatorWidth: 28
+    property int separatorHeight: 1
+    property int separatorSpacing: 8
+    property color separatorColor: "#40ffffff"
 }
