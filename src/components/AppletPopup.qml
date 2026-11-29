@@ -53,7 +53,10 @@ PopupWindow {
     }
 
     Rectangle {
+        id: background
+
         anchors.fill: parent
+        anchors.leftMargin: Theme.popupOffset
 
         color: Theme.popupBackground
         radius: Theme.popupRadius
@@ -62,6 +65,8 @@ PopupWindow {
         border.width: Theme.borderWidth
 
         antialiasing: true
+
+        transformOrigin: Item.TopLeft
 
         Column {
             id: content
