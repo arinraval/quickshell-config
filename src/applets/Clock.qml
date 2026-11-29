@@ -48,9 +48,7 @@ Rectangle {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
 
-            text: Qt.formatDateTime(clock.date, "ddd")
-                 + "\n"
-                 + Qt.formatDateTime(clock.date, "dd/MM")
+            text: Qt.formatDateTime(clock.date, "ddd\ndd/MM")
 
             horizontalAlignment: Text.AlignHCenter
 

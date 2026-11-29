@@ -281,7 +281,7 @@ ListView {
 
             source: Quickshell.iconPath(
                 task.app?.icon || task.modelData,
-                "application-x-executable"
+                "application-default-icon"
             )
         }
 
