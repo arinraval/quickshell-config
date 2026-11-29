@@ -131,6 +131,7 @@ ShellRoot {
             }
         }
 
+        
         Network {
             id: networkApplet
 
@@ -140,7 +141,7 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
-
+        
 
         SystemTray {
             id: systemTrayApplet
@@ -196,6 +197,26 @@ ShellRoot {
 
         Clock {
             id: clockApplet
+
+            anchors {
+                bottom: powerSeparator.top
+                bottomMargin: Theme.separatorSpacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        Separator {
+            id: powerSeparator
+
+            anchors {
+                bottom: powerApplet.top
+                bottomMargin: Theme.separatorSpacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        Power {
+            id: powerApplet
 
             anchors {
                 bottom: parent.bottom

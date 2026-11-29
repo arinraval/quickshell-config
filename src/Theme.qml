@@ -109,4 +109,10 @@ Singleton {
     property int networkPopupWidth: 320
     property int networkListHeight: 240
     property int networkRowHeight: 40
+
+    // Power menu
+    property int powerIconSize: appletIconSize
+    property int powerItemSize: appletSize
+    property int powerPopupWidth: 220
+    property int powerRowHeight: 36
 }
