@@ -1,4 +1,5 @@
 //@ pragma IconTheme Papirus-Dark
+//@ pragma UseQApplication
 
 import Quickshell
 import QtQuick
@@ -124,11 +125,22 @@ ShellRoot {
             id: taskbarSeparator
 
             anchors {
-                bottom: systemTrayApplet.top
+                bottom: networkApplet.top
                 bottomMargin: Theme.separatorSpacing
                 horizontalCenter: parent.horizontalCenter
             }
         }
+
+        Network {
+            id: networkApplet
+
+            anchors {
+                bottom: audioApplet.top
+                bottomMargin: Theme.spacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
 
         SystemTray {
             id: systemTrayApplet

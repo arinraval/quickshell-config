@@ -102,4 +102,11 @@ Singleton {
 
     property color popupBackground: background
     property int popupRadius: radiusLarge
+
+    // Network
+    property int networkIconSize: appletIconSize
+    property int networkItemSize: appletSize
+    property int networkPopupWidth: 320
+    property int networkListHeight: 240
+    property int networkRowHeight: 40
 }
