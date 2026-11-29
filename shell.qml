@@ -13,12 +13,13 @@ import qs.src.components
 ShellRoot {
     PanelWindow {
             id: bar
+            focusable: spotlight.visible
 
             anchors {
-            left: true
-            top: true
-            bottom: true
-        }
+                left: true
+                top: true
+                bottom: true
+            }
 
         implicitWidth: 48
         color: "transparent"

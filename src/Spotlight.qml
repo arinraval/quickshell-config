@@ -69,9 +69,13 @@ PopupWindow {
         if (visible) {
             search.clear()
             results.currentIndex = 0
-            search.forceActiveFocus()
             openingAnimation.restart()
         }
+    }
+
+    onBackingWindowVisibleChanged: {
+        if (backingWindowVisible)
+            Qt.callLater(() => search.forceActiveFocus())
     }
 
     // Menu background
