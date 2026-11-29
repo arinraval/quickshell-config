@@ -55,4 +55,11 @@ Singleton {
     // Colours
     property color running: "#9399b2"
     property color highlight: "#26ffffff"
+
+    // System tray
+    property int trayIconSize: 20
+    property int trayItemSize: 32
+    property int traySpacing: 4
+    property int trayRadius: 6
+    property color trayHoverColor: hover
 }
