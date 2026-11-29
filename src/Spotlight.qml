@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell.Hyprland
+import qs.src
 
 PopupWindow {
     id: menu
@@ -16,7 +17,7 @@ PopupWindow {
     property real backgroundOpacity: 1.0
     property int cornerRadius: 14
     property int animationDuration: 260
-    property color highlightColor: "#26ffffff"
+    property color highlightColor: "#33ffffff"
 
     // Custom icon overrides
     property var iconOverrides: ({
@@ -42,12 +43,14 @@ PopupWindow {
     visible: false
     grabFocus: false
     color: "transparent"
+    
     HyprlandFocusGrab {
         windows: [menu, menu.barWindow]
-        active: menu.visible
+        active: menu.backingWindowVisible
 
         onCleared: menu.dismiss()
     }
+    
 
     // Application search
     property var apps: DesktopEntries.applications.values
@@ -102,6 +105,7 @@ PopupWindow {
 
                 Layout.fillWidth: true
                 implicitHeight: 44
+                focus: true
 
                 placeholderText: "Search applications..."
                 color: "#cdd6f4"
@@ -121,7 +125,6 @@ PopupWindow {
                     )
                 }
 
-                Keys.onEscapePressed: menu.dismiss()
                 Keys.onDownPressed: results.incrementCurrentIndex()
                 Keys.onUpPressed: results.decrementCurrentIndex()
             }
@@ -190,12 +193,23 @@ PopupWindow {
 
                         anchors.fill: parent
                         hoverEnabled: true
+
                         cursorShape: Qt.PointingHandCursor
 
                         onClicked: menu.launch(entry.modelData)
+
+                        onEntered: console.log("Hover entered:", entry.modelData.name)
+                        onExited: console.log("Hover exited:", entry.modelData.name)
                     }
                 }
             }
+        }
+        Shortcut {
+            sequence: "Escape"
+            context: Qt.ApplicationShortcut
+            enabled: menu.visible && !closingAnimation.running
+
+            onActivated: menu.dismiss()
         }
     }
 
