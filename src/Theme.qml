@@ -87,4 +87,19 @@ Singleton {
     property int separatorHeight: 1
     property int separatorSpacing: 8
     property color separatorColor: "#40ffffff"
+
+    // Shared applet styling
+    property int appletSize: 40
+    property int appletIconSize: 24
+    property int appletPadding: 4
+    property color appletHoverColor: highlight
+
+    // Shared popup styling
+    property int popupWidth: 280
+    property int popupPadding: 16
+    property int popupSpacing: 8
+    property int popupOffset: 8
+
+    property color popupBackground: background
+    property int popupRadius: radiusLarge
 }
