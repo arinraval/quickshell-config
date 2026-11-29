@@ -103,6 +103,17 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
+        SystemTray {
+            id: systemTrayApplet
+
+            anchors {
+                bottom: weatherApplet.top
+                bottomMargin: 8
+
+                left: parent.left
+                right: parent.right
+            }
+        }
 
         Spotlight {
             id: spotlight
