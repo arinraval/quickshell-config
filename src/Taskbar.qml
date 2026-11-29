@@ -9,7 +9,8 @@ ListView {
     id: taskbar
 
     property var iconOverrides: ({
-        "kitty": "utilities-terminal"
+        "kitty": "utilities-terminal",
+        "code-oss": "vscode"
     })
 
     // Configuration
@@ -284,7 +285,9 @@ ListView {
             implicitSize: taskbar.iconSize
 
             source: Quickshell.iconPath(
-                task.app?.icon || task.modelData,
+                taskbar.iconOverrides[task.modelData]
+                    || task.app?.icon
+                    || task.modelData,
                 "application-default-icon"
             )
         }
