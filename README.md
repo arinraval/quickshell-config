@@ -3,11 +3,11 @@
 A personal desktop shell for Hyprland, built with Quickshell and QML.
 Designed around my own workflow, with an emphasis on simplicity, modularity, customisation, and interactions.
 
-The project draws inspiration from KDE plasma, Caelestia, macOS Spotlight, verical tabs, and other interfaces.
+The project draws inspiration from KDE plasma, Caelestia, macOS Spotlight, vertical tabs, and other interfaces.
 
 *__Note__: This config is currently under active development. 
 Features, appearance, functionality, and configuration structure may change frequently.
-Bugs and incomplete implemenatations are to be expected.*
+Bugs and incomplete implementatations are to be expected.*
 ## Features
 - Vertical taskbar with configurable appearance
 - Unified pinned and running applications
