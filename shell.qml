@@ -94,6 +94,7 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
+
         Weather {
             id: weatherApplet
 
@@ -103,11 +104,22 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
+
+        Audio {
+            id: audioApplet
+
+            anchors {
+                bottom: weatherApplet.top
+                bottomMargin: Theme.spacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
         SystemTray {
             id: systemTrayApplet
 
             anchors {
-                bottom: weatherApplet.top
+                bottom: audioApplet.top
                 bottomMargin: 8
 
                 left: parent.left

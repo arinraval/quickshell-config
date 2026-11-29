@@ -62,4 +62,11 @@ Singleton {
     property int traySpacing: 4
     property int trayRadius: 6
     property color trayHoverColor: hover
+
+    // Audio
+    property int audioIconSize: 24
+    property int audioItemSize: 40
+    property int audioPopupWidth: 280
+    property int audioPopupHeight: 125
+    property real audioVolumeStep: 0.05
 }
