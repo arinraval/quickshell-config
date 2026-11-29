@@ -70,7 +70,7 @@ qs -d
 - [ ] System tray
 - [ ] Notification centre
 - [ ] Window switcher
-- [ ] Central theme configuration
+- [X] Central theme configuration
       
 _This roadmap is subject to change_
 
