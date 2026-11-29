@@ -5,7 +5,7 @@ Rectangle {
     id: clockButton
 
     width: 40
-    height: 58
+    height: 78
     radius: width / 2
 
     color: mouse.containsMouse
@@ -44,6 +44,14 @@ Rectangle {
             color: "#cdd6f4"
             font.pixelSize: 18
             font.bold: true
+        }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            text: Qt.formatDateTime(clock.date, "dd MMM")
+
+            color: "#a6adc8"
+            font.pixelSize: 11
         }
     }
 

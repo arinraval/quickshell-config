@@ -84,7 +84,7 @@ ShellRoot {
                 }
             }
         }
-        
+
         Clock {
             id: clockApplet
 
@@ -110,6 +110,7 @@ ShellRoot {
         originY: archLogo.y + archLogo.height / 2
         }
         */
+
         Taskbar {
             id: tasks
 
