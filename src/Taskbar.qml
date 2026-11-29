@@ -261,16 +261,20 @@ ListView {
         Rectangle {
             anchors.centerIn: parent
 
-            width: Theme.taskbarIndicatorWidth
-            height: task.focused
-                ? Theme.taskbarIndicatorWidth
-                : Theme.taskbarIndicatorHeight
-
+            width: parent.width - taskbar.buttonMargin
+            height: width
             radius: width / 2
 
             color: mouse.containsMouse || task.focused
                 ? taskbar.highlightColor
                 : "transparent"
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: Theme.animationFast
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         // Application icon
@@ -293,8 +297,10 @@ ListView {
                 verticalCenter: parent.verticalCenter
             }
 
-            width: 3
-            height: task.focused ? 22 : 14
+            width: Theme.taskbarIndicatorWidth
+            height: task.focused
+                ? Theme.taskbarIndicatorFocusedHeight
+                : Theme.taskbarIndicatorHeight
             radius: width / 2
 
             visible: task.running
@@ -308,7 +314,7 @@ ListView {
         Rectangle {
             anchors {
                 right: parent.right
-                bottom: weatherApplet.top
+                bottom: parent.bottom
                 rightMargin: 3
                 bottomMargin: 3
             }

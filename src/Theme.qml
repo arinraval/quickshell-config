@@ -54,7 +54,7 @@ Singleton {
 
     // Colours
     property color running: "#9399b2"
-    property color highlight: "#26ffffff"
+    property color highlight: "#33ffffff"
 
     // System tray
     property int trayIconSize: 20

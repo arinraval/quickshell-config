@@ -137,7 +137,7 @@ ShellRoot {
             anchors {
                 top: archLogo.bottom
                 topMargin: 12
-                bottom: parent.bottom
+                bottom: systemTrayApplet.top
                 bottomMargin: 12
 
                 left: parent.left
