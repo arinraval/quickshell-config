@@ -302,7 +302,7 @@ ListView {
         Rectangle {
             anchors {
                 right: parent.right
-                bottom: parent.bottom
+                bottom: weatherApplet.top
                 rightMargin: 3
                 bottomMargin: 3
             }

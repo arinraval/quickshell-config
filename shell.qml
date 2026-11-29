@@ -94,6 +94,15 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
+        Weather {
+            id: weatherApplet
+
+            anchors {
+                bottom: clockApplet.top
+                bottomMargin: 4
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
 
         Spotlight {
             id: spotlight
