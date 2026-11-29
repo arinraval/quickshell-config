@@ -4,13 +4,15 @@ import Quickshell
 import QtQuick
 import Quickshell
 import QtQuick
+
 import "src"
+import "src/applets"
 
 ShellRoot {
     PanelWindow {
-        id: bar
+            id: bar
 
-        anchors {
+            anchors {
             left: true
             top: true
             bottom: true
@@ -30,7 +32,7 @@ ShellRoot {
         Rectangle {
             anchors.fill: parent
 
-            color: "#BF1E1E2E"
+            color: "#BF313244"
             radius: width / 2
 
             border.color: "#26FFFFFF"
@@ -48,40 +50,50 @@ ShellRoot {
                 topMargin: 6
             }
 
-         width: parent.width - 8
-         height: width
-         radius: width / 2
+            width: parent.width - 8
+            height: width
+            radius: width / 2
 
-         color: mouse.containsMouse || spotlight.visible
+            color: mouse.containsMouse || spotlight.visible
             ? "#33ffffff"
             : "transparent"
 
-        Behavior on color {
-            ColorAnimation {
-                duration: 150
-                easing.type: Easing.OutCubic
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            Image {
+                anchors.centerIn: parent
+                source: "icons/arch.svg"
+                width: parent.width * 0.65
+                height: width
+                fillMode: Image.PreserveAspectFit
+            }
+
+            MouseArea {
+                id: mouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+
+                onClicked: {
+                    spotlight.visible = !spotlight.visible
+                }
             }
         }
+        
+        Clock {
+            id: clockApplet
 
-    Image {
-        anchors.centerIn: parent
-        source: "icons/arch.svg"
-        width: parent.width * 0.65
-        height: width
-        fillMode: Image.PreserveAspectFit
-    }
-
-    MouseArea {
-        id: mouse
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-
-        onClicked: {
-            spotlight.visible = !spotlight.visible
+            anchors {
+                bottom: parent.bottom
+                bottomMargin: 6
+                horizontalCenter: parent.horizontalCenter
+            }
         }
-    }
-}
 
         Spotlight {
             id: spotlight
@@ -91,25 +103,25 @@ ShellRoot {
 
         /*
         AppGrid {
-            id: appGrid
-            screen: bar.screen
+        id: appGrid
+        screen: bar.screen
 
-            originX: archLogo.x + archLogo.width / 2
-            originY: archLogo.y + archLogo.height / 2
+        originX: archLogo.x + archLogo.width / 2
+        originY: archLogo.y + archLogo.height / 2
         }
         */
         Taskbar {
-        id: tasks
+            id: tasks
 
-        anchors {
-            top: archLogo.bottom
-            topMargin: 12
-            bottom: parent.bottom
-            bottomMargin: 12
+            anchors {
+                top: archLogo.bottom
+                topMargin: 12
+                bottom: parent.bottom
+                bottomMargin: 12
 
-            left: parent.left
-            right: parent.right
+                left: parent.left
+                right: parent.right
+            }
         }
-    }
     }
 }
