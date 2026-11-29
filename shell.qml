@@ -29,8 +29,13 @@ ShellRoot {
 
         Rectangle {
             anchors.fill: parent
+
             color: "#BF1E1E2E"
-            radius: width / 2   // Set radius to 0 for rectangle. Set to width / 2 for rounded corners
+            radius: width / 2
+
+            border.color: "#26FFFFFF"
+            border.width: 1
+
             antialiasing: true
         }
 
@@ -47,16 +52,16 @@ ShellRoot {
          height: width
          radius: width / 2
 
-    color: mouse.containsMouse || spotlight.visible
-        ? "#33ffffff"
-        : "transparent"
+         color: mouse.containsMouse || spotlight.visible
+            ? "#33ffffff"
+            : "transparent"
 
-    Behavior on color {
-        ColorAnimation {
-            duration: 150
-            easing.type: Easing.OutCubic
+        Behavior on color {
+            ColorAnimation {
+                duration: 150
+                easing.type: Easing.OutCubic
+            }
         }
-    }
 
     Image {
         anchors.centerIn: parent
