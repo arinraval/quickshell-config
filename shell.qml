@@ -5,8 +5,8 @@ import QtQuick
 import Quickshell
 import QtQuick
 
-import "src"
-import "src/applets"
+import qs.src
+import qs.src.applets
 
 ShellRoot {
     PanelWindow {

@@ -11,13 +11,14 @@ ListView {
     property var iconOverrides: ({
         "kitty": "utilities-terminal"
     })
-    // Configuration
-    property int iconSize: 28
-    property int buttonMargin: 8
 
-    property color accentColor: "#89b4fa"
-    property color runningColor: "#9399b2"
-    property color highlightColor: "#26ffffff"
+    // Configuration
+    property int iconSize: Theme.taskbarIconSize
+    property int buttonMargin: Theme.taskbarButtonMargin
+
+    property color accentColor: Theme.accent
+    property color runningColor: Theme.running
+    property color highlightColor: Theme.highlight
 
     // Persistent pinned applications
     readonly property var pinnedApps: pinState.pinnedApps
@@ -106,7 +107,7 @@ ListView {
 
     model: apps
     orientation: ListView.Vertical
-    spacing: 4
+    spacing: Theme.taskbarSpacing
     clip: true
 
     boundsBehavior: Flickable.StopAtBounds
@@ -130,17 +131,17 @@ ListView {
 
         Rectangle {
             anchors.fill: parent
-            anchors.leftMargin: 8
+            anchors.leftMargin: Theme.padding
 
-            color: "#1e1e2e"
-            radius: 10
+            color: Theme.background
+            radius: Theme.radiusLarge
 
-            border.color: "#26ffffff"
-            border.width: 1
+            border.color: Theme.borderColor
+            border.width: Theme.borderWidth
 
             Column {
                 anchors.fill: parent
-                anchors.margins: 6
+                anchors.margins: Theme.spacing
                 spacing: 4
 
                 // Application name
@@ -151,15 +152,15 @@ ListView {
                         contextMenu.appId
                     )?.name || contextMenu.appId
 
-                    color: "#a6adc8"
-                    font.pixelSize: 12
+                    color: Theme.muted
+                    font.pixelSize: Theme.fontSizeSmall
                 }
 
                 // Pin/unpin button
                 Rectangle {
                     width: parent.width
                     height: 36
-                    radius: 6
+                    radius: Theme.radiusSmall
 
                     color: pinMouse.containsMouse
                         ? taskbar.highlightColor
@@ -167,7 +168,7 @@ ListView {
 
                     Behavior on color {
                         ColorAnimation {
-                            duration: 100
+                            duration: Theme.animationFast
                             easing.type: Easing.OutCubic
                         }
                     }
@@ -181,8 +182,10 @@ ListView {
                             ? "Unpin from taskbar"
                             : "Pin to taskbar"
 
-                        color: "#cdd6f4"
-                        font.pixelSize: 14
+                        color: Theme.foreground
+                        font.pixelSize: Theme.fontSize
+
+                        font.family: Theme.fontFamily
                     }
 
                     MouseArea {
@@ -258,8 +261,11 @@ ListView {
         Rectangle {
             anchors.centerIn: parent
 
-            width: parent.width - taskbar.buttonMargin
-            height: width
+            width: Theme.taskbarIndicatorWidth
+            height: task.focused
+                ? Theme.taskbarIndicatorWidth
+                : Theme.taskbarIndicatorHeight
+
             radius: width / 2
 
             color: mouse.containsMouse || task.focused
@@ -321,9 +327,9 @@ ListView {
                 anchors.centerIn: parent
 
                 text: task.windowCount
-                color: "#1e1e2e"
-
-                font.pixelSize: 10
+                color: Theme.background
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeTiny
                 font.bold: true
             }
         }

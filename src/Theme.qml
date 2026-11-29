@@ -1,0 +1,58 @@
+pragma Singleton
+
+import Quickshell
+import QtQuick
+
+Singleton {
+    // Colours
+    property color background: "#18181b"
+    property color surface: "#27272a"
+    property color hover: "#3f3f46"
+    property color foreground: "#f4f4f5"
+    property color muted: "#a1a1aa"
+    property color accent: "#89b4fa"
+
+    // Status colours
+    property color success: "#a6e3a1"
+    property color warning: "#f9e2af"
+    property color error: "#f38ba8"
+
+    // Typography
+    property string fontFamily: "Inter"
+    property int fontSize: 13
+    property int fontSizeSmall: 11
+    property int fontSizeLarge: 16
+    property int fontSizeTiny: 10
+
+    // Geometry
+    property int barWidth: 48
+    property int iconSize: 24
+    property int radius: 8
+    property int padding: 8
+    property int spacing: 6
+    property int margin: 4
+
+    property int radiusSmall: 6
+    property int radiusLarge: 10
+
+    // Borders
+    property color borderColor: "#45454d"
+    property int borderWidth: 1
+
+    // Animations
+    property int animationFast: 100
+    property int animationNormal: 200
+    property int animationSlow: 300
+
+    // Taskbar
+    property int taskbarIconSize: 28
+    property int taskbarButtonMargin: 8
+    property int taskbarSpacing: 4
+    property int taskbarIndicatorWidth: 3
+    property int taskbarIndicatorHeight: 14
+    property int taskbarIndicatorFocusedHeight: 22
+
+    // Colours
+    property color running: "#9399b2"
+    property color highlight: "#26ffffff"
+}
