@@ -15,13 +15,28 @@ PopupWindow {
 
     property alias body: content.data
 
-    // Positioning
-    anchor.item: root.anchorItem
-    anchor.edges: Edges.Right
-    anchor.gravity: Edges.Right
-    anchor.margins.right: Theme.popupOffset
+    // Parent panel
+    readonly property var barWindow: anchorItem.QsWindow.window
 
-    implicitWidth: popupWidth
+    // Position beside the panel
+    anchor.window: root.barWindow
+
+    anchor.rect.x: root.barWindow
+        ? root.barWindow.width - 1
+        : 0
+
+    anchor.rect.y: root.anchorItem.y
+    anchor.rect.width: 1
+    anchor.rect.height: 1
+
+    anchor.edges: Edges.Right | Edges.Top
+    anchor.gravity: Edges.Right | Edges.Bottom
+
+    anchor.adjustment: PopupAdjustment.SlideY
+        | PopupAdjustment.ResizeX
+        | PopupAdjustment.ResizeY
+
+    implicitWidth: popupWidth + Theme.popupOffset
     implicitHeight: content.implicitHeight + padding * 2
 
     visible: false

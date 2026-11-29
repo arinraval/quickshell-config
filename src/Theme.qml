@@ -99,7 +99,9 @@ Singleton {
     property int popupPadding: 16
     property int popupSpacing: 8
     property int popupOffset: 8
-
+    property int popupAnimationDuration: 260
+    property int popupFadeDuration: 180
+    property real popupInitialScale: 0.08
     property color popupBackground: background
     property int popupRadius: radiusLarge
 

@@ -11,7 +11,7 @@ PopupWindow {
     required property var barWindow
 
     // Configuration
-    property int gap: 8
+    property int gap: 0 // Gap between bar and popup
     property real backgroundOpacity: 1.0
     property int cornerRadius: 14
     property int animationDuration: 260
