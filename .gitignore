@@ -1,0 +1,31 @@
+# Editor configuration
+.vscode/
+.idea/
+.nvim/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+*.qslog
+
+# Cache and generated files
+.cache/
+__pycache__/
+*.qmlc
+*.jsc
+
+# Local configuration and state
+pinned-apps.json
+local.json
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
