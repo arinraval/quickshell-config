@@ -95,6 +95,16 @@ ShellRoot {
             }
         }
 
+        Battery {
+            id: batteryApplet
+
+            anchors {
+                bottom: weatherApplet.top
+                bottomMargin: Theme.spacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
         Weather {
             id: weatherApplet
 
@@ -109,7 +119,7 @@ ShellRoot {
             id: audioApplet
 
             anchors {
-                bottom: weatherApplet.top
+                bottom: batteryApplet.top
                 bottomMargin: Theme.spacing
                 horizontalCenter: parent.horizontalCenter
             }

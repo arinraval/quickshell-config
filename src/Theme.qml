@@ -69,4 +69,16 @@ Singleton {
     property int audioPopupWidth: 280
     property int audioPopupHeight: 125
     property real audioVolumeStep: 0.05
+
+    // Battery
+    property int batteryIconSize: 24
+    property int batteryItemSize: 40
+    property int batteryPopupWidth: 280
+
+    property real batteryLowThreshold: 0.20
+    property real batteryCriticalThreshold: 0.10
+
+    property color batteryChargingColor: success
+    property color batteryLowColor: warning
+    property color batteryCriticalColor: error
 }
