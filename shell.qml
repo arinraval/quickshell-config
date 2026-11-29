@@ -83,9 +83,7 @@ ShellRoot {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
 
-                onClicked: {
-                    spotlight.visible = !spotlight.visible
-                }
+                onClicked: spotlight.toggle()
             }
         }
         

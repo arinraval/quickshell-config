@@ -3,6 +3,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Quickshell.Hyprland
 
 PopupWindow {
     id: menu
@@ -39,8 +40,14 @@ PopupWindow {
     implicitHeight: 420
 
     visible: false
-    grabFocus: true
+    grabFocus: false
     color: "transparent"
+    HyprlandFocusGrab {
+        windows: [menu, menu.barWindow]
+        active: menu.visible
+
+        onCleared: menu.dismiss()
+    }
 
     // Application search
     property var apps: DesktopEntries.applications.values
@@ -114,7 +121,7 @@ PopupWindow {
                     )
                 }
 
-                Keys.onEscapePressed: menu.visible = false
+                Keys.onEscapePressed: menu.dismiss()
                 Keys.onDownPressed: results.incrementCurrentIndex()
                 Keys.onUpPressed: results.decrementCurrentIndex()
             }
@@ -217,5 +224,45 @@ PopupWindow {
             duration: 180
             easing.type: Easing.OutQuad
         }
+    }
+    // Closing animation
+    ParallelAnimation {
+        id: closingAnimation
+
+        NumberAnimation {
+            target: background
+            property: "scale"
+
+            to: Theme.popupInitialScale
+
+            duration: Theme.popupAnimationDuration
+            easing.type: Easing.InCubic
+        }
+
+        NumberAnimation {
+            target: background
+            property: "opacity"
+
+            to: 0
+
+            duration: Theme.popupFadeDuration
+            easing.type: Easing.InQuad
+        }
+
+        onFinished: menu.visible = false
+    }
+    function dismiss() {
+        if (!visible || closingAnimation.running)
+            return
+
+        openingAnimation.stop()
+        closingAnimation.start()
+    }
+
+    function toggle() {
+        if (visible)
+            dismiss()
+        else
+            visible = true
     }
 }
