@@ -5,8 +5,9 @@ import Quickshell.Widgets
 import Quickshell.Services.UPower
 
 import qs.src
+import qs.src.components
 
-Rectangle {
+AppletButton {
     id: root
 
     // Battery device
@@ -62,206 +63,138 @@ Rectangle {
             : minutes + "m"
     }
 
-    // Applet appearance
-    implicitWidth: Theme.batteryItemSize
-    implicitHeight: Theme.batteryItemSize
+    // Applet configuration
+    iconSource: Quickshell.iconPath(
+        root.battery?.iconName || "battery-missing",
+        "battery"
+    )
 
-    radius: width / 2
+    iconSize: Theme.batteryIconSize
+    itemSize: Theme.batteryItemSize
 
-    color: mouse.containsMouse || batteryPopup.visible
-        ? Theme.highlight
-        : "transparent"
+    label: root.available
+        ? root.percentage + "%"
+        : "N/A"
 
-    Behavior on color {
-        ColorAnimation {
-            duration: Theme.animationFast
-        }
-    }
+    labelColor: root.statusColor
 
-    Column {
-        anchors.centerIn: parent
-        spacing: 0
+    active: batteryPopup.visible
 
-        IconImage {
-            anchors.horizontalCenter: parent.horizontalCenter
-
-            width: Theme.batteryIconSize
-            height: width
-
-            source: Quickshell.iconPath(
-                root.battery?.iconName || "battery-missing",
-                "battery"
-            )
-
-            mipmap: true
-        }
-
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-
-            text: root.available
-                ? root.percentage + "%"
-                : "N/A"
-
-            color: root.statusColor
-
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeTiny
-        }
-    }
-
-    MouseArea {
-        id: mouse
-
-        anchors.fill: parent
-        hoverEnabled: true
-
-        cursorShape: Qt.PointingHandCursor
-
-        onClicked: batteryPopup.visible = !batteryPopup.visible
-    }
+    onClicked: batteryPopup.toggle()
 
     // Battery popup
-    PopupWindow {
+    AppletPopup {
         id: batteryPopup
 
-        anchor.item: root
-        anchor.edges: Edges.Right
-        anchor.gravity: Edges.Right
-        anchor.margins.right: Theme.padding
+        anchorItem: root
+        popupWidth: Theme.batteryPopupWidth
 
-        implicitWidth: Theme.batteryPopupWidth
-        implicitHeight: content.implicitHeight + Theme.padding * 4
+        body: [
+            Text {
+                text: "Battery"
 
-        visible: false
-        grabFocus: true
+                color: Theme.foreground
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeLarge
+                font.bold: true
+            },
 
-        color: "transparent"
+            Text {
+                text: root.available
+                    ? root.percentage + "%"
+                    : "N/A"
 
-        Rectangle {
-            anchors.fill: parent
+                color: root.statusColor
 
-            color: Theme.background
-            radius: Theme.radiusLarge
+                font.family: Theme.fontFamily
+                font.pixelSize: 28
+                font.bold: true
+            },
 
-            border.color: Theme.borderColor
-            border.width: Theme.borderWidth
+            // Battery level bar
+            Rectangle {
+                width: parent.width
+                height: 8
 
-            Column {
-                id: content
+                radius: height / 2
+                color: Theme.surface
 
-                anchors.fill: parent
-                anchors.margins: Theme.padding * 2
+                Rectangle {
+                    width: parent.width
+                        * Math.max(0, Math.min(1, root.level))
 
-                spacing: Theme.spacing
-
-                Text {
-                    text: "Battery"
-
-                    color: Theme.foreground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeLarge
-                    font.bold: true
-                }
-
-                Text {
-                    text: root.available
-                        ? root.percentage + "%"
-                        : "N/A"
+                    height: parent.height
+                    radius: parent.radius
 
                     color: root.statusColor
 
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 28
-                    font.bold: true
-                }
-
-                // Battery level bar
-                Rectangle {
-                    width: parent.width
-                    height: 8
-
-                    radius: height / 2
-                    color: Theme.surface
-
-                    Rectangle {
-                        width: parent.width
-                            * Math.max(0, Math.min(1, root.level))
-
-                        height: parent.height
-                        radius: parent.radius
-
-                        color: root.statusColor
-
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: Theme.animationNormal
-                            }
+                    Behavior on width {
+                        NumberAnimation {
+                            duration: Theme.animationNormal
                         }
                     }
                 }
+            },
 
-                Text {
-                    text: root.available
-                        ? UPowerDeviceState.toString(root.battery.state)
-                        : "No battery detected"
+            Text {
+                text: root.available
+                    ? UPowerDeviceState.toString(root.battery.state)
+                    : "No battery detected"
 
-                    color: root.statusColor
+                color: root.statusColor
 
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSize
-                }
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize
+            },
 
-                // Separator
-                Rectangle {
-                    width: parent.width
-                    height: Theme.borderWidth
-                    color: Theme.borderColor
-                }
+            // Separator
+            Rectangle {
+                width: parent.width
+                height: Theme.borderWidth
+                color: Theme.borderColor
+            },
 
-                StatRow {
-                    visible: root.available && !root.fullyCharged
+            StatRow {
+                visible: root.available && !root.fullyCharged
 
-                    label: root.charging
-                        ? "Time until full"
-                        : "Time remaining"
+                label: root.charging
+                    ? "Time until full"
+                    : "Time remaining"
 
-                    value: root.formatTime(
-                        root.charging
-                            ? root.battery?.timeToFull ?? 0
-                            : root.battery?.timeToEmpty ?? 0
-                    )
-                }
+                value: root.formatTime(
+                    root.charging
+                        ? root.battery?.timeToFull ?? 0
+                        : root.battery?.timeToEmpty ?? 0
+                )
+            },
 
-                StatRow {
-                    label: root.charging
-                        ? "Charge rate"
-                        : "Discharge rate"
+            StatRow {
+                label: root.charging
+                    ? "Charge rate"
+                    : "Discharge rate"
 
-                    value: root.available
-                        ? Math.abs(root.battery.changeRate).toFixed(1) + " W"
-                        : "N/A"
-                }
+                value: root.available
+                    ? Math.abs(root.battery.changeRate).toFixed(1) + " W"
+                    : "N/A"
+            },
 
-                StatRow {
-                    label: "Battery health"
+            StatRow {
+                label: "Battery health"
 
-                    value: root.battery?.healthSupported
-                        ? (root.battery.healthPercentage * 100).toFixed(1) + "%"
-                        : "N/A"
-                }
+                value: root.battery?.healthSupported
+                    ? (root.battery.healthPercentage * 100).toFixed(1) + "%"
+                    : "N/A"
+            },
 
-                StatRow {
-                    label: "Capacity"
+            StatRow {
+                label: "Capacity"
 
-                    value: root.available
-                        ? root.battery.energyCapacity.toFixed(1) + " Wh"
-                        : "N/A"
-                }
+                value: root.available
+                    ? root.battery.energyCapacity.toFixed(1) + " Wh"
+                    : "N/A"
             }
-        }
+        ]
     }
-
     // Reusable statistics row
     component StatRow: Item {
         property string label
