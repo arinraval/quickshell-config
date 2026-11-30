@@ -29,7 +29,7 @@ PanelWindow {
 
     // Window configuration
     visible: false
-    focusable: false
+    focusable: true
 
     color: "transparent"
 
@@ -214,7 +214,13 @@ PanelWindow {
         switcherWindows = []
         selectedIndex = 0
     }
+    // Keep input focus within the switcher
+    HyprlandFocusGrab {
+        windows: [root]
+        active: root.backingWindowVisible
 
+        onCleared: root.cancel()
+    }
     // Native Hyprland shortcuts
     GlobalShortcut {
         name: "switcherNext"
