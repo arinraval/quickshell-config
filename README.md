@@ -7,10 +7,6 @@ modularity, customisation, and intuitive interactions.
 The project draws inspiration from KDE Plasma, Caelestia,
 macOS Spotlight, vertical tabs, and other interfaces.
 
-> **Note:** This configuration is currently under active development.
-> Features, appearance, functionality, and configuration structure
-> may change. Bugs and incomplete implementations are to be expected.
-
 ## Features
 
 ### Desktop Interface
@@ -20,17 +16,18 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Persistent application pinning
 - Spotlight-style application launcher
 - Custom application icon overrides
-- Dynamic system tray
+- Native Alt+Tab window switcher with MRU ordering
+- Notification centre with integrated system tray
 - Global keyboard shortcuts
 
 ### System Applets
-- Wi-Fi and Ethernet management through NetworkManager
+- Wi-Fi and Ethernet management through `NetworkManager`
 - Bluetooth device discovery, pairing, and connection management
 - Volume controls through PipeWire
 - Screen brightness controls
 - Battery monitoring through UPower
-- Digital clock and date display
-- Current weather information through Open-Meteo
+- Digital clock and interactive calendar
+- Current weather and five-day forecast through Open-Meteo
 - Power menu with confirmation prompts
 
 ### Media Controls
@@ -40,6 +37,14 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Seekable playback progress
 - Shuffle and repeat controls
 - Automatic media player detection
+
+### Notifications
+- Native desktop notification daemon
+- Temporary notification popups
+- Notification history and unread indicators
+- Individual and bulk notification dismissal
+- Do Not Disturb mode
+- Application-provided notification actions
 
 ### On-Screen Displays (OSDs)
 - Volume and mute status
@@ -79,7 +84,7 @@ sudo pacman -S --needed quickshell papirus-icon-theme \
     bluez bluez-utils brightnessctl hyprshutdown curl git
 ```
 
-Ensure NetworkManager and Bluetooth services are running
+Ensure `NetworkManager` and Bluetooth services are running
 if their respective applets are required.
 
 ### Optional Dependencies
@@ -87,7 +92,7 @@ if their respective applets are required.
 - `playerctl` — multimedia keyboard shortcuts
 - `soloist-mpris` — MPRIS integration for Spotify Soloist
 
-Spotify-specific software is not required for media controls.
+Spotify-specific software is **not** required for media controls.
 Any compatible MPRIS media player can be used.
 
 ## Installation
@@ -139,6 +144,10 @@ The following shortcuts are used in my Hyprland configuration.
 | Brightness keys      | Adjust brightness and show OSD |
 | Microphone mute key  | Toggle microphone mute and show OSD |
 | Caps Lock            | Toggle Caps Lock and show OSD |
+| Alt + Tab             | Cycle through windows         |
+| Alt + Shift + Tab     | Cycle backwards               |
+| Release Alt           | Activate selected window      |
+| Alt + Escape          | Cancel window switching       |
 
 Global shortcuts and OSD triggers require corresponding
 bindings in the Hyprland configuration.
@@ -163,30 +172,6 @@ while reusable interface components are located in
 The desktop layout is defined in `shell.qml`.
 
 Custom SVG icons are stored in `icons/`, grouped by purpose.
-
-## Roadmap
-
-- [x] Application launcher
-- [x] Unified taskbar
-- [x] Application grouping
-- [x] Persistent application pinning
-- [x] Clock and date
-- [x] Weather indicator
-- [x] Audio controls
-- [x] Brightness controls
-- [x] Network controls
-- [x] Bluetooth controls
-- [x] Battery indicator
-- [x] MPRIS media controls
-- [x] System tray
-- [x] Power menu
-- [x] On-screen displays
-- [x] Custom Lucide icons
-- [x] Centralised theme configuration
-- [ ] Notification daemon and notification centre
-- [ ] Alt+Tab window switcher
-- [ ] Calendar popup
-- [ ] Weather forecast popup
 
 ## Credits
 
