@@ -324,9 +324,8 @@ Column {
         MediaButton {
             anchors.verticalCenter: parent.verticalCenter
 
-            icon: root.player?.shuffle
-                ? "shuffle-active"
-                : "shuffle"
+            icon: "shuffle"
+            selected: root.player?.shuffle ?? false
 
             enabled: (root.player?.canControl ?? false)
                 && (root.player?.shuffleSupported ?? false)
@@ -378,23 +377,17 @@ Column {
         MediaButton {
             anchors.verticalCenter: parent.verticalCenter
 
-            icon: {
-                switch (root.player?.loopState) {
-                case MprisLoopState.Track:
-                    return "repeat-1-active"
+            icon: root.player?.loopState === MprisLoopState.Track
+                ? "repeat-1"
+                : "repeat"
 
-                case MprisLoopState.Playlist:
-                    return "repeat-active"
+            selected: root.player?.loopState === MprisLoopState.Track
+                || root.player?.loopState === MprisLoopState.Playlist
 
-                default:
-                    return "repeat"
-                }
-            }
+                        enabled: (root.player?.canControl ?? false)
+                            && (root.player?.loopSupported ?? false)
 
-            enabled: (root.player?.canControl ?? false)
-                && (root.player?.loopSupported ?? false)
-
-            onClicked: root.toggleRepeat()
+                        onClicked: root.toggleRepeat()
         }
     }
 
@@ -404,7 +397,7 @@ Column {
 
         property string icon
         property bool primary: false
-
+        property bool selected: false
         signal clicked()
 
         width: Theme.mediaButtonSize
@@ -416,9 +409,19 @@ Column {
             ? (buttonMouse.containsMouse
                 ? Qt.lighter(Theme.mediaAccent, 1.1)
                 : Theme.mediaAccent)
-            : (buttonMouse.containsMouse
-                ? Theme.hover
-                : "transparent")
+            : selected
+                ? Qt.rgba(
+                    Theme.mediaAccent.r,
+                    Theme.mediaAccent.g,
+                    Theme.mediaAccent.b,
+                    0.2
+                )
+                : (buttonMouse.containsMouse
+                    ? Theme.hover
+                    : "transparent")
+
+        border.width: selected ? 1 : 0
+        border.color: Theme.mediaAccent
 
         opacity: enabled ? 1 : 0.35
 
