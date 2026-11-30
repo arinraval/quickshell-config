@@ -5,8 +5,11 @@ import Quickshell.Services.SystemTray as TrayService
 
 import qs.src
 
-Column {
+Flow {
     id: root
+
+    property bool horizontal: false
+    readonly property int itemCount: trayRepeater.count
 
     spacing: Theme.traySpacing
 
@@ -19,7 +22,9 @@ Column {
 
             required property var modelData
 
-            width: root.width
+            width: root.horizontal
+                ? Theme.trayItemSize
+                : root.width
             height: Theme.trayItemSize
 
             radius: Theme.trayRadius

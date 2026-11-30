@@ -159,19 +159,6 @@ ShellRoot {
                 horizontalCenter: parent.horizontalCenter
             }
         }
-        
-
-        SystemTray {
-            id: systemTrayApplet
-
-            anchors {
-                bottom: bluetoothApplet.top
-                bottomMargin: 8
-
-                left: parent.left
-                right: parent.right
-            }
-        }
 
         Audio {
             id: audioApplet

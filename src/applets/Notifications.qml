@@ -206,6 +206,36 @@ AppletButton {
                         }
                     }
                 }
+            },
+
+            // System tray
+            Column {
+                width: parent.width
+                spacing: Theme.popupSpacing
+
+                visible: notificationTray.itemCount > 0
+
+                Rectangle {
+                    width: parent.width
+                    height: Theme.borderWidth
+
+                    color: Theme.borderColor
+                }
+
+                Text {
+                    text: "System tray"
+
+                    color: Theme.muted
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSmall
+                }
+
+                SystemTray {
+                    id: notificationTray
+
+                    width: parent.width
+                    horizontal: true
+                }
             }
         ]
     }
