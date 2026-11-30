@@ -14,6 +14,13 @@ ShellRoot {
     OSD {
         screen: bar.screen
     }
+    NotificationDaemon {
+        id: notificationDaemon
+
+        screen: bar.screen
+
+        centreOpen: notificationsApplet.active
+    }
 
     PanelWindow {
         id: bar
@@ -178,6 +185,17 @@ ShellRoot {
 
         Battery {
             id: batteryApplet
+
+            anchors {
+                bottom: notificationsApplet.top
+                bottomMargin: Theme.separatorSpacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+        Notifications {
+            id: notificationsApplet
+
+            daemon: notificationDaemon
 
             anchors {
                 bottom: informationSeparator.top
