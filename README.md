@@ -62,12 +62,12 @@ qs -d
 - [ ] Workspace indicators
 - [ ] Calendar popup
 - [ ] Weather forecast popup
-- [ ] Audio controls
-- [ ] Network controls
+- [X] Audio controls
+- [X] Network controls
 - [ ] Bluetooth controls
-- [ ] Battery indicator
+- [X] Battery indicator
 - [ ] Media controls
-- [ ] System tray
+- [X] System tray
 - [ ] Notification centre
 - [ ] Window switcher
 - [X] Central theme configuration
