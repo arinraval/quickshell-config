@@ -390,7 +390,12 @@ AppletButton {
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize
                 }
+            },
+
+            // Media playback controls
+            MediaPlayer {
+                popupOpen: audioPopup.visible
             }
         ]
     }
-} 
+} //

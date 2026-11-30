@@ -78,7 +78,8 @@ Singleton {
     property real batteryLowThreshold: 0.20
     property real batteryCriticalThreshold: 0.10
 
-    property color batteryChargingColor: success
+    property color batteryFullColor: success
+    property color batteryChargingColor: accent
     property color batteryLowColor: warning
     property color batteryCriticalColor: error
 
@@ -124,4 +125,30 @@ Singleton {
     property int bluetoothPopupWidth: 320
     property int bluetoothListHeight: 160
     property int bluetoothRowHeight: 40
+
+    // Media player
+    property int mediaArtworkSize: 64
+    property int mediaIconSize: 20
+    property int mediaButtonSize: 34
+    property int mediaPlayButtonSize: 42
+    property int mediaProgressHeight: 5
+
+    property color mediaAccent: "#cba6f7"
+    property color mediaButtonColor: surface
+    property color mediaProgressBackground: surface
+
+    // On-screen display
+    property int osdWidth: 320
+    property int osdHeight: 60
+    property int osdIconSize: 26
+    property int osdPadding: 18
+    property int osdBottomMargin: 70
+    property int osdDuration: 1500
+    property int osdAnimationDuration: 150
+    property int osdBarHeight: 8
+
+    property color osdBackground: "#E6313244"
+    property color osdTrackColor: "#45475a"
+    property color osdVolumeColor: "#89b4fa"
+    property color osdBrightnessColor: "#f9e2af"
 }

@@ -11,15 +11,19 @@ import qs.src.applets
 import qs.src.components
 
 ShellRoot {
-    PanelWindow {
-            id: bar
-            focusable: spotlight.visible
+    OSD {
+        screen: bar.screen
+    }
 
-            anchors {
-                left: true
-                top: true
-                bottom: true
-            }
+    PanelWindow {
+        id: bar
+        focusable: spotlight.visible
+
+        anchors {
+            left: true
+            top: true
+            bottom: true
+        }
 
         implicitWidth: 48
         color: "transparent"
@@ -154,7 +158,7 @@ ShellRoot {
             id: systemTrayApplet
 
             anchors {
-                bottom: networkApplet.top
+                bottom: bluetoothApplet.top
                 bottomMargin: 8
 
                 left: parent.left
