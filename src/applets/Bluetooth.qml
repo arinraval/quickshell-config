@@ -116,8 +116,8 @@ AppletButton {
         const icon = icons[device.icon]
         const name = (device.deviceName || device.name || "").toLowerCase()
 
-if (/\btv\b|television|bravia|smarttv/.test(name))
-    return Qt.resolvedUrl(path + "tv.svg")
+        if (/\btv\b|television|bravia|smarttv/.test(name))
+            return Qt.resolvedUrl(path + "tv.svg")
 
         return icon
             ? Qt.resolvedUrl(path + icon + ".svg")

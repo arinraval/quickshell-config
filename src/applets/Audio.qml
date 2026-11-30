@@ -8,6 +8,8 @@ import Quickshell.Services.Pipewire
 import qs.src
 import qs.src.components
 
+import Quickshell.Io
+
 AppletButton {
     id: root
 
@@ -30,6 +32,97 @@ AppletButton {
     function toggleMute() {
         if (available)
             sink.audio.muted = !sink.audio.muted
+    }
+
+    // Brightness control
+    property real brightness: 0
+    property bool brightnessAvailable: false
+    property int pendingBrightness: -1
+
+    function setBrightness(value) {
+        const percentage = Math.max(
+            1, Math.min(100, Math.round(value * 100))
+        )
+
+        brightness = percentage / 100
+        pendingBrightness = percentage
+
+        applyBrightness()
+    }
+
+    function applyBrightness() {
+        if (brightnessWrite.running || pendingBrightness < 0)
+            return
+
+        const percentage = pendingBrightness
+        pendingBrightness = -1
+
+        brightnessWrite.command = [
+            "brightnessctl", "-c", "backlight",
+            "set", percentage + "%"
+        ]
+
+        brightnessWrite.running = true
+    }
+
+    // Read current brightness
+    Process {
+        id: brightnessRead
+
+        command: [
+            "brightnessctl", "-c", "backlight", "-m", "info"
+        ]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const fields = text.trim().split(",")
+                const percentage = parseFloat(fields[3])
+
+                if (Number.isFinite(percentage)) {
+                    root.brightnessAvailable = true
+
+                    if (!brightnessSlider.pressed
+                        && !brightnessWrite.running
+                        && root.pendingBrightness < 0) {
+                        root.brightness = percentage / 100
+                    }
+                }
+            }
+        }
+
+        onExited: (exitCode, exitStatus) => {
+            if (exitCode !== 0)
+                root.brightnessAvailable = false
+        }
+    }
+
+    // Apply brightness changes
+    Process {
+        id: brightnessWrite
+
+        onExited: (exitCode, exitStatus) => {
+            if (exitCode !== 0)
+                console.warn("Failed to change brightness")
+
+            Qt.callLater(() => root.applyBrightness())
+        }
+    }
+
+    // Synchronise brightness while popup is open
+    Timer {
+        interval: 1000
+        repeat: true
+        running: audioPopup.visible
+        triggeredOnStart: true
+
+        onTriggered: {
+            if (!brightnessRead.running
+                && !brightnessWrite.running
+                && root.pendingBrightness < 0
+                && !brightnessSlider.pressed) {
+                brightnessRead.running = true
+            }
+        }
     }
 
     // Dynamic icon
@@ -192,7 +285,112 @@ AppletButton {
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize
                 }
+            },
+
+            // Brightness slider
+            Row {
+                width: parent.width
+                spacing: Theme.spacing
+
+                IconImage {
+                    id: brightnessIcon
+
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    width: Theme.audioIconSize
+                    height: width
+
+                    source: {
+                        const path = "../../icons/brightness/"
+
+                        if (root.brightness <= 0.3)
+                            return Qt.resolvedUrl(path + "sun-dim.svg")
+
+                        if (root.brightness <= 0.7)
+                            return Qt.resolvedUrl(path + "sun-medium.svg")
+
+                        return Qt.resolvedUrl(path + "sun.svg")
+                    }
+                }
+
+                Controls.Slider {
+                    id: brightnessSlider
+
+                    width: parent.width
+                        - brightnessIcon.width
+                        - brightnessText.width
+                        - parent.spacing * 2
+
+                    height: 32
+
+                    from: 0.01
+                    to: 1
+
+                    enabled: root.brightnessAvailable
+                    value: root.brightness
+
+                    onMoved: root.setBrightness(value)
+
+                    background: Rectangle {
+                        x: brightnessSlider.leftPadding
+
+                        y: brightnessSlider.topPadding
+                            + (brightnessSlider.availableHeight - height) / 2
+
+                        width: brightnessSlider.availableWidth
+                        height: 6
+
+                        radius: height / 2
+                        color: Theme.surface
+
+                        Rectangle {
+                            width: parent.width
+                                * brightnessSlider.visualPosition
+
+                            height: parent.height
+                            radius: parent.radius
+
+                            color: Theme.brightnessColor
+                        }
+                    }
+
+                    handle: Rectangle {
+                        x: brightnessSlider.leftPadding
+                            + brightnessSlider.visualPosition
+                            * (brightnessSlider.availableWidth - width)
+
+                        y: brightnessSlider.topPadding
+                            + (brightnessSlider.availableHeight - height) / 2
+
+                        implicitWidth: 14
+                        implicitHeight: 14
+
+                        radius: width / 2
+                        color: Theme.foreground
+
+                        HoverHandler {
+                            cursorShape: brightnessSlider.pressed
+                                ? Qt.ClosedHandCursor
+                                : Qt.OpenHandCursor
+                        }
+                    }
+                }
+
+                Text {
+                    id: brightnessText
+
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    text: root.brightnessAvailable
+                        ? Math.round(root.brightness * 100) + "%"
+                        : "N/A"
+
+                    color: Theme.foreground
+
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSize
+                }
             }
         ]
     }
-}
+} 
