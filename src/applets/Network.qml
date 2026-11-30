@@ -40,29 +40,33 @@ AppletButton {
     property string errorMessage: ""
 
     function signalIcon(strength) {
-        if (strength >= 0.8)
-            return "network-wireless-signal-excellent-symbolic"
-        if (strength >= 0.6)
-            return "network-wireless-signal-good-symbolic"
-        if (strength >= 0.4)
-            return "network-wireless-signal-ok-symbolic"
-        if (strength >= 0.2)
-            return "network-wireless-signal-weak-symbolic"
+        const path = "../../icons/network/"
 
-        return "network-wireless-signal-none-symbolic"
+        if (strength >= 0.8)
+            return Qt.resolvedUrl(path + "wifi.svg")
+
+        if (strength >= 0.5)
+            return Qt.resolvedUrl(path + "wifi-high.svg")
+
+        if (strength > 0)
+            return Qt.resolvedUrl(path + "wifi-low.svg")
+
+        return Qt.resolvedUrl(path + "wifi-zero.svg")
     }
 
-    readonly property string networkIcon: {
+    readonly property url networkIcon: {
+        const path = "../../icons/network/"
+
         if (ethernetConnected)
-            return "network-wired"
+            return Qt.resolvedUrl(path + "ethernet-port.svg")
 
         if (!wifiEnabled)
-            return "network-wireless-disabled"
+            return Qt.resolvedUrl(path + "wifi-off.svg")
 
         if (activeWifi)
             return signalIcon(activeWifi.signalStrength)
 
-        return "network-wireless-offline"
+        return Qt.resolvedUrl(path + "wifi-zero.svg")
     }
 
     function connectNetwork(network) {
@@ -135,7 +139,7 @@ AppletButton {
     }
 
     // Applet configuration
-    iconSource: Quickshell.iconPath(root.networkIcon)
+    iconSource: root.networkIcon
 
     iconSize: Theme.networkIconSize
     itemSize: Theme.networkItemSize
@@ -310,10 +314,8 @@ AppletButton {
                             width: Theme.networkIconSize
                             height: width
 
-                            source: Quickshell.iconPath(
-                                root.signalIcon(
-                                    networkRow.modelData.signalStrength
-                                )
+                            source: root.signalIcon(
+                                networkRow.modelData.signalStrength
                             )
                         }
 
