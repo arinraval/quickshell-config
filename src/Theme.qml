@@ -117,4 +117,11 @@ Singleton {
     property int powerItemSize: appletSize
     property int powerPopupWidth: 220
     property int powerRowHeight: 36
+
+    // Bluetooth
+    property int bluetoothIconSize: appletIconSize
+    property int bluetoothItemSize: appletSize
+    property int bluetoothPopupWidth: 320
+    property int bluetoothListHeight: 160
+    property int bluetoothRowHeight: 40
 }

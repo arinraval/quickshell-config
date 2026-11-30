@@ -124,12 +124,20 @@ ShellRoot {
             id: taskbarSeparator
 
             anchors {
-                bottom: systemTrayApplet.top
+                bottom: bluetoothApplet.top
                 bottomMargin: Theme.separatorSpacing
                 horizontalCenter: parent.horizontalCenter
             }
         }
+        Bluetooth {
+            id: bluetoothApplet
 
+            anchors {
+                bottom: networkApplet.top
+                bottomMargin: Theme.spacing
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
         
         Network {
             id: networkApplet
