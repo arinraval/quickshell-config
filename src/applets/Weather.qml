@@ -250,6 +250,12 @@ Rectangle {
                         + weather.weatherIcon(weather.weatherCode, weather.isDay)
                         + ".svg")
                     fillMode: Image.PreserveAspectFit
+
+                    sourceSize.width: 112
+                    sourceSize.height: 112
+
+                    smooth: true
+                    mipmap: true
                 }
             },
 
