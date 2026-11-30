@@ -112,7 +112,7 @@ ShellRoot {
             anchors {
                 top: archLogo.bottom
                 topMargin: 12
-                bottom: systemTrayApplet.top
+                bottom: taskbarSeparator.top
                 bottomMargin: 12
 
                 left: parent.left
@@ -124,7 +124,7 @@ ShellRoot {
             id: taskbarSeparator
 
             anchors {
-                bottom: networkApplet.top
+                bottom: systemTrayApplet.top
                 bottomMargin: Theme.separatorSpacing
                 horizontalCenter: parent.horizontalCenter
             }
@@ -146,7 +146,7 @@ ShellRoot {
             id: systemTrayApplet
 
             anchors {
-                bottom: audioApplet.top
+                bottom: networkApplet.top
                 bottomMargin: 8
 
                 left: parent.left

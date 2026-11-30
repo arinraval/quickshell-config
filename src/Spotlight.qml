@@ -45,10 +45,25 @@ PopupWindow {
     color: "transparent"
     
     HyprlandFocusGrab {
-        windows: [menu, menu.barWindow]
+        id: focusGrab
+
+        windows: [menu]
         active: menu.backingWindowVisible
 
         onCleared: menu.dismiss()
+
+        onActiveChanged: {
+            if (active)
+                Qt.callLater(() => search.forceActiveFocus())
+        }
+    }
+
+    // Global launcher shortcut
+    GlobalShortcut {
+        name: "spotlight"
+        description: "Toggle Spotlight"
+
+        onPressed: menu.toggle()
     }
     
 

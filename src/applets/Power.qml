@@ -2,6 +2,7 @@ import QtQuick
 
 import Quickshell
 import Quickshell.Widgets
+import Quickshell.Hyprland
 
 import qs.src
 import qs.src.components
@@ -251,5 +252,11 @@ iconSource: Qt.resolvedUrl("../../icons/power/shutdown.svg")
                 }
             }
         ]
+    }
+    GlobalShortcut {
+        name: "power"
+        description: "Toggle power menu"
+
+        onPressed: powerPopup.toggle()
     }
 }
