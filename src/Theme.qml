@@ -151,4 +151,21 @@ Singleton {
     property color osdTrackColor: "#45475a"
     property color osdVolumeColor: "#89b4fa"
     property color osdBrightnessColor: "#f9e2af"
+
+    // Notifications
+    property int notificationIconSize: appletIconSize
+    property int notificationItemSize: appletSize
+    property int notificationPopupWidth: 340
+    property int notificationListHeight: 420
+
+    property int notificationCardPadding: 12
+    property int notificationAppIconSize: 20
+
+    property int notificationToastWidth: 340
+    property int notificationToastMargin: 16
+    property int notificationToastDuration: 5000
+
+    property color notificationUnreadColor: accent
+    property color notificationDndColor: error
+    property color notificationCardColor: surface
 }
