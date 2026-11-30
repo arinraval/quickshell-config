@@ -33,19 +33,23 @@ AppletButton {
     }
 
     // Dynamic icon
-    readonly property string volumeIcon: {
-        if (muted || volume === 0)
-            return "audio-volume-muted"
-        if (volume < 0.33)
-            return "audio-volume-low"
-        if (volume < 0.66)
-            return "audio-volume-medium"
+    readonly property url volumeIcon: {
+        const path = "../../icons/volume/"
 
-        return "audio-volume-high"
+        if (muted)
+            return Qt.resolvedUrl(path + "muted.svg")
+
+        if (volume === 0)
+            return Qt.resolvedUrl(path + "zero-volume.svg")
+
+        if (volume < 0.66)
+            return Qt.resolvedUrl(path + "medium-volume.svg")
+
+        return Qt.resolvedUrl(path + "high-volume.svg")
     }
 
     // Applet configuration
-    iconSource: Quickshell.iconPath(root.volumeIcon)
+    iconSource: root.volumeIcon
 
     iconSize: Theme.audioIconSize
     itemSize: Theme.audioItemSize
@@ -107,7 +111,7 @@ AppletButton {
                     width: Theme.audioIconSize
                     height: width
 
-                    source: Quickshell.iconPath(root.volumeIcon)
+                    source: root.volumeIcon
 
                     MouseArea {
                         anchors.fill: parent
@@ -156,7 +160,7 @@ AppletButton {
                         }
                     }
 
-                    handle: Rectangle {
+                   handle: Rectangle {
                         x: volumeSlider.leftPadding
                             + volumeSlider.visualPosition
                             * (volumeSlider.availableWidth - width)
@@ -166,9 +170,14 @@ AppletButton {
 
                         implicitWidth: 14
                         implicitHeight: 14
-
                         radius: width / 2
                         color: Theme.foreground
+
+                        HoverHandler {
+                            cursorShape: volumeSlider.pressed
+                                ? Qt.ClosedHandCursor
+                                : Qt.OpenHandCursor
+                        }
                     }
                 }
 

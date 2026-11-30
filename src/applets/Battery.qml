@@ -35,10 +35,10 @@ AppletButton {
 
     // Battery status colour
     readonly property color statusColor: {
-        if (!available)
+    if (!available)
             return Theme.muted
 
-        if (charging || fullyCharged)
+        if (charging)
             return Theme.batteryChargingColor
 
         if (level <= Theme.batteryCriticalThreshold)
@@ -46,6 +46,9 @@ AppletButton {
 
         if (level <= Theme.batteryLowThreshold)
             return Theme.batteryLowColor
+
+        if (level > 0.8)
+            return Theme.batteryFullColor
 
         return Theme.foreground
     }
@@ -64,10 +67,26 @@ AppletButton {
     }
 
     // Applet configuration
-    iconSource: Quickshell.iconPath(
-        root.battery?.iconName || "battery-missing",
-        "battery"
-    )
+    iconSource: {
+        const path = "../../icons/battery/"
+
+        if (!root.available)
+            return Quickshell.iconPath("battery-missing")
+
+        if (root.charging)
+            return Qt.resolvedUrl(path + "battery-charging.svg")
+
+        if (root.level <= Theme.batteryCriticalThreshold)
+            return Qt.resolvedUrl(path + "battery-critical.svg")
+
+        if (root.level <= Theme.batteryLowThreshold)
+            return Qt.resolvedUrl(path + "battery-low.svg")
+
+        if (root.level > 0.8)
+            return Qt.resolvedUrl(path + "battery-full.svg")
+
+        return Qt.resolvedUrl(path + "battery-medium.svg")
+    }
 
     iconSize: Theme.batteryIconSize
     itemSize: Theme.batteryItemSize
