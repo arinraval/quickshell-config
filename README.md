@@ -188,22 +188,6 @@ Custom SVG icons are stored in `icons/`, grouped by purpose.
 - [ ] Calendar popup
 - [ ] Weather forecast popup
 
-## Project Philosophy
-
-This project is primarily intended for my personal desktop
-setup rather than as a general-purpose desktop shell.
-
-The goal is to build an interface around my own workflow
-and preferences, combining the flexibility of Hyprland
-with the convenience of traditional desktop environments.
-
-Features are implemented according to their practical
-usefulness in my workflow, rather than for the sake of
-feature completeness.
-
-The configuration is publicly available for anyone who
-wishes to use, modify, or take inspiration from it.
-
 ## Credits
 
 - [Quickshell](https://quickshell.org/)
