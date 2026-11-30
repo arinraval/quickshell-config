@@ -168,4 +168,16 @@ Singleton {
     property color notificationUnreadColor: accent
     property color notificationDndColor: error
     property color notificationCardColor: surface
+
+    // Window switcher
+    property int switcherMaxWidth: 800
+    property int switcherTileWidth: 120
+    property int switcherTileHeight: 116
+    property int switcherIconSize: 48
+    property int switcherPadding: 16
+    property int switcherSpacing: 8
+
+    property color switcherBackground: popupBackground
+    property color switcherSelectedColor: surface
+    property color switcherSelectedBorder: accent
 }

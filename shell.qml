@@ -21,6 +21,10 @@ ShellRoot {
 
         centreOpen: notificationsApplet.active
     }
+    WindowSwitcher {
+        screen: bar.screen
+        iconOverrides: tasks.iconOverrides
+    }
 
     PanelWindow {
         id: bar
