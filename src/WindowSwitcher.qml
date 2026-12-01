@@ -85,7 +85,7 @@ PanelWindow {
             win => win && windows.includes(win)
         )
 
-        if (switcherWindows.length < 2) {
+        if (switcherWindows.length === 0) {
             cancel()
             return
         }
@@ -148,14 +148,16 @@ PanelWindow {
         for (const window of windows)
             append(window)
 
-        if (ordered.length < 2)
+        if (ordered.length === 0)
             return
 
         switcherWindows = ordered
 
-        selectedIndex = direction > 0
-            ? 1
-            : ordered.length - 1
+        selectedIndex = ordered.length === 1
+            ? 0
+            : direction > 0
+                ? 1
+                : ordered.length - 1
 
         visible = true
 
@@ -171,7 +173,7 @@ PanelWindow {
 
         const count = switcherWindows.length
 
-        if (count < 2) {
+        if (count === 0) {
             cancel()
             return
         }
