@@ -12,6 +12,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 ## Features
 
 ### Desktop Interface
+
 - Floating vertical taskbar with configurable appearance
 - Unified pinned and running applications
 - Application grouping and window count indicators
@@ -23,6 +24,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Global keyboard shortcuts
 
 ### System Applets
+
 - Wi-Fi and Ethernet management through `NetworkManager`
 - Bluetooth device discovery, pairing, and connection management
 - Volume controls through PipeWire
@@ -33,6 +35,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Power menu with confirmation prompts
 
 ### Media Controls
+
 - Native MPRIS integration
 - Track information and album artwork
 - Playback controls
@@ -41,6 +44,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Automatic media player detection
 
 ### Notifications
+
 - Native desktop notification daemon
 - Temporary notification popups
 - Notification history and unread indicators
@@ -49,6 +53,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Application-provided notification actions
 
 ### On-Screen Displays (OSDs)
+
 - Volume and mute status
 - Screen brightness
 - Microphone mute status
@@ -56,6 +61,7 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Animated appearance and automatic dismissal
 
 ### Appearance and Architecture
+
 - Centralised theme configuration
 - Modular and reusable QML components
 - Coloured Lucide SVG icons
@@ -63,6 +69,34 @@ macOS Spotlight, vertical tabs, and other interfaces.
 - Animated hover effects
 - Animated popup opening and dismissal
 - Consistent Catppuccin-inspired colour palette
+
+## Screenshots
+
+### Application Launcher
+
+<p align="center">
+  <img src="screenshots/spotlight.png" width="55%">
+</p>
+
+### Window Switcher
+
+<p align="center">
+  <img src="screenshots/switcher.png" width="90%">
+</p>
+
+### Audio and Notifications
+
+<p align="center">
+  <img src="screenshots/media.png" width="45%">
+  <img src="screenshots/notifications.png" width="45%">
+</p>
+
+### Calendar and Weather
+
+<p align="center">
+  <img src="screenshots/calendar.png" width="45%">
+  <img src="screenshots/weather.png" width="45%">
+</p>
 
 ## Dependencies
 
@@ -129,27 +163,27 @@ autostart configuration.
 | Left-click                     | Launch or focus application |
 | Left-click focused application | Cycle between windows       |
 | Middle-click                   | Launch another instance     |
-| Right-click                    | Open pin/unpin menu          |
+| Right-click                    | Open pin/unpin menu         |
 
 ## Keyboard Shortcuts
 
 The following shortcuts are used in my Hyprland configuration.
 
-| Shortcut             | Action                       |
-| -------------------- | ---------------------------- |
-| Super + Space        | Toggle application launcher  |
-| Super + Escape       | Toggle power menu            |
-| Escape               | Dismiss popup                |
-| Up / Down            | Navigate application results |
-| Enter                | Launch selected application  |
-| Volume keys          | Adjust volume and show OSD   |
-| Brightness keys      | Adjust brightness and show OSD |
-| Microphone mute key  | Toggle microphone mute and show OSD |
-| Caps Lock            | Toggle Caps Lock and show OSD |
-| Alt + Tab             | Cycle through windows         |
-| Alt + Shift + Tab     | Cycle backwards               |
-| Release Alt           | Activate selected window      |
-| Alt + Escape          | Cancel window switching       |
+| Shortcut            | Action                              |
+| ------------------- | ----------------------------------- |
+| Super + Space       | Toggle application launcher         |
+| Super + Escape      | Toggle power menu                   |
+| Escape              | Dismiss popup                       |
+| Up / Down           | Navigate application results        |
+| Enter               | Launch selected application         |
+| Volume keys         | Adjust volume and show OSD          |
+| Brightness keys     | Adjust brightness and show OSD      |
+| Microphone mute key | Toggle microphone mute and show OSD |
+| Caps Lock           | Toggle Caps Lock and show OSD       |
+| Alt + Tab           | Cycle through windows               |
+| Alt + Shift + Tab   | Cycle backwards                     |
+| Release Alt         | Activate selected window            |
+| Alt + Escape        | Cancel window switching             |
 
 Global shortcuts and OSD triggers require corresponding
 bindings in the Hyprland configuration.
