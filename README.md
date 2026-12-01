@@ -7,6 +7,8 @@ modularity, customisation, and intuitive interactions.
 The project draws inspiration from KDE Plasma, Caelestia,
 macOS Spotlight, vertical tabs, and other interfaces.
 
+![Desktop overview](screenshots/desktop.png)
+
 ## Features
 
 ### Desktop Interface
