@@ -3,9 +3,6 @@
 
 import Quickshell
 import QtQuick
-import Quickshell
-import QtQuick
-
 import qs.src
 import qs.src.applets
 import qs.src.components
