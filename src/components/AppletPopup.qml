@@ -13,6 +13,7 @@ PopupWindow {
     property int popupWidth: Theme.popupWidth
     property int padding: Theme.popupPadding
     property int spacing: Theme.popupSpacing
+    property bool suspendFocusGrab: false
 
     property alias body: content.data
 
@@ -50,9 +51,14 @@ PopupWindow {
         id: focusGrab
 
         windows: [root, root.barWindow]
-        active: root.backingWindowVisible
 
-        onCleared: root.close()
+        active: root.backingWindowVisible
+            && !root.suspendFocusGrab
+
+        onCleared: {
+            if (!root.suspendFocusGrab)
+                root.close()
+        }
     }
 
     function toggle() {

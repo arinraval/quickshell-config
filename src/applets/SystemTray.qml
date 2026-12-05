@@ -9,6 +9,7 @@ Flow {
     id: root
 
     property bool horizontal: false
+    property bool menuOpen: false
     readonly property int itemCount: trayRepeater.count
 
     spacing: Theme.traySpacing
@@ -58,6 +59,13 @@ Flow {
                 anchor.item: trayItem
                 anchor.edges: Edges.Right
                 anchor.gravity: Edges.Right
+
+                onClosed: root.menuOpen = false
+            }
+
+            function openMenu() {
+                root.menuOpen = true
+                trayMenu.open()
             }
 
             // Mouse interaction
@@ -77,12 +85,12 @@ Flow {
 
                     if (mouse.button === Qt.RightButton) {
                         if (item.hasMenu)
-                            trayMenu.open()
+                            trayItem.openMenu()
                     } else if (mouse.button === Qt.MiddleButton) {
                         item.secondaryActivate()
                     } else if (mouse.button === Qt.LeftButton) {
                         if (item.onlyMenu && item.hasMenu)
-                            trayMenu.open()
+                            trayItem.openMenu()
                         else
                             item.activate()
                     }

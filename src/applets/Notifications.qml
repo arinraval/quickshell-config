@@ -50,6 +50,8 @@ AppletButton {
         anchorItem: root
         popupWidth: Theme.notificationPopupWidth
 
+        suspendFocusGrab: notificationTray.menuOpen
+
         body: [
             // Header
             Item {
